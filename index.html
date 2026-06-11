@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignForEverything Studio | Isha</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables: Black + Purple + White Theme --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-surface: #121212;
+            --primary-color: #a855f7; /* Vibrant Purple */
+            --primary-hover: #c084fc;
+            --text-light: #ffffff;
+            --text-muted: #a3a3a3;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-right: 15px;
+            margin-top: 15px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        /* --- General Layout --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding-top: 100px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-text h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(168, 85, 247, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: var(--bg-surface);
+            padding: 50px;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-list {
+            list-style: none;
+        }
+
+        .about-list li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .about-list i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        /* --- Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.15);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            background: #222;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(168, 85, 247, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-overlay h3 { font-weight: 800; font-size: 1.5rem; margin-bottom: 5px; color: #fff;}
+        .portfolio-overlay p { font-weight: 600; font-size: 0.9rem; color: #f0f0f0; }
+
+        /* --- Pricing Section --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--bg-surface);
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .price-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .price-card.popular {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+            transform: scale(1.05);
+            position: relative;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .price-card .price { font-size: 2.5rem; font-weight: 800; color: var(--primary-color); margin-bottom: 20px; }
+        .price-card ul { list-style: none; margin-bottom: 30px; color: var(--text-muted); }
+        .price-card ul li { margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
+
+        /* --- Tools & Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--bg-surface);
+            padding: 50px;
+            border-radius: 20px;
+        }
+
+        .tools-list i {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin: 10px 20px 10px 0;
+            transition: var(--transition);
+        }
+
+        .tools-list i:hover { color: var(--primary-color); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 { font-size: 2rem; margin-bottom: 20px; color: var(--primary-color); }
+        .contact-info p { margin-bottom: 15px; color: var(--text-muted); font-size: 1.1rem; }
+        .contact-info i { width: 30px; color: var(--primary-color); }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero, .about-content, .skills-grid, .contact-container {
+                flex-direction: column;
+                text-align: center;
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Simplified for single page */
+            .price-card.popular { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">DesignForEverything<span> Studio</span></a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Graphic Design <br><span>for Everything</span></h1>
+            <h2>Logos • Social Media • Branding • Posters • UI Design • Print & Digital</h2>
+            <p>Creative Designs for Brands, Business & Beyond.</p>
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Me</a>
+            <a href="#portfolio" class="btn"><i class="fas fa-palette"></i> View Portfolio</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.openai.com/static-rsc-4/xlEisQj7WdWzUKjQI3g6QiLIHq_VzX9PO7q36famg83soS7UcJeCx5lRHe_cJg_k0An9PecxfxZ-kOQegLiDN22IJwD8FFpaFdGZU1hvQikygjZ6wQrfwQ758LyHDOIi9sMG2G03wc5T_3EYOr09ujLH3Qypko3KnMefdszo6UPacOxDNWG_xDs9yqWr1XkI?purpose=fullsize" alt="Creative Design">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Hi, I’m Isha 👋</h3>
+                <p>I am a passionate graphic designer providing creative solutions for businesses, individuals, and brands. I specialize in modern, eye-catching designs that help you stand out in the digital and print world.</p>
+                <h4 style="margin: 20px 0 10px; color: var(--text-light);">Why Choose Me?</h4>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Creative & unique designs</li>
+                    <li><i class="fas fa-check-circle"></i> Affordable pricing</li>
+                    <li><i class="fas fa-check-circle"></i> Fast delivery</li>
+                    <li><i class="fas fa-check-circle"></i> 100% client satisfaction</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Design <span>Services</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-bezier-curve"></i>
+                <h3>Branding Design</h3>
+                <ul>
+                    <li>Logo Design</li>
+                    <li>Brand Identity</li>
+                    <li>Visiting Cards</li>
+                    <li>Letterheads</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hashtag"></i>
+                <h3>Social Media Design</h3>
+                <ul>
+                    <li>Instagram Posts</li>
+                    <li>Facebook Ads</li>
+                    <li>YouTube Thumbnails</li>
+                    <li>LinkedIn Banners</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-print"></i>
+                <h3>Print Design</h3>
+                <ul>
+                    <li>Posters</li>
+                    <li>Flyers</li>
+                    <li>Brochures</li>
+                    <li>Banners</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Web & UI Design</h3>
+                <ul>
+                    <li>Website UI</li>
+                    <li>App UI</li>
+                    <li>Landing Pages</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">My <span>Portfolio</span></h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/YB5aC_woj6wfEmUCnnZF0KLyueLI0nLRj55eRZ-PJZxW3Fc6-uqMdAkNHbiMhHtNLpMeAYMWjmaVbeal6BsP3nTDgbc19S2vJOvCI1oaqcchD1Oe8hON54A_etB_hCQIK7F8a8tlspqLw0m6LF4EVdL6Cz6UwYGoC8O3HFlzjiEUO_C2LDNFd3M9UAylp631?purpose=fullsize" alt="Portfolio 1">
+                <div class="portfolio-overlay">
+                    <h3>Business Logo</h3>
+                    <p>Tools: Illustrator | Client: Startup</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/NS5_X8VMhLA-gwglHG7QG8Jd8VB9M7t6Q5KeAAA1RY9dTnI_It98Am_FW18nbdfggU4L-_0bEx7C0OOAFijljp5FOZXO5LRwYLOjVn43vbhyWfICzdLjLh23lINMGTkTffqLAmWP6pGc7Jk-694QC_4r-tCalE_5hpjLbgho-vpPvn7-44UEZr12iruqllVG?purpose=fullsize" alt="Portfolio 2">
+                <div class="portfolio-overlay">
+                    <h3>Social Media Kit</h3>
+                    <p>Tools: Photoshop | Client: E-commerce</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/FRuzyS3Mi7u9COinz4T60FtGYsCNkUNoU5JF-6w5CGATaBfLMu7ifm7tCDVRCcBGtRCVShtrPbD4R0HDP0knTFUQtTQsoeEsTLdSL5WKZTBbwHoQcoX2whOT4ShLeZDaV_Ie7wi67y3x6oymo4UjmtF2iAtZ_Y3R-olTfVDqMVz2Uzzk55FkrNNKP6nfM_q8?purpose=fullsize" alt="Portfolio 3">
+                <div class="portfolio-overlay">
+                    <h3>Event Poster</h3>
+                    <p>Tools: Canva, Photoshop | Client: Agency</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/HEtq-iPXUhYG6MoKTlqlGH51IrAIu_P_qZezlQJNNduiI9IH3MD1e58dT6tNAsK0dDHh6hZbRGwPAr0b2anmSxegNGC-OFA_L-ZYF5gW_NGLtJHQhnvs4pBkOPQaVxdtUhMV2W0Bg9TTEeTtK18xHYSF0WYweQpUhf6IktHVACugyI-X52Ao32ODaywRa3kc?purpose=fullsize" alt="Portfolio 4">
+                <div class="portfolio-overlay">
+                    <h3>App UI Design</h3>
+                    <p>Tools: Figma | Client: Tech Startup</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/eySrHxhkq1aEiTPvbYNNLduuo5f3bzi3xrA75-yycsFDwgIIEyNgUxKqg6M0RkEosyKHWV3DZorLYSbAVMFIMbBzopQgodIuRR7y9O4XyorSpIfZ1tTInHclQh_R9MAC_XUbT8sCKB8XbIbRVhOpcn5eyfdAGpNxXwVo7t57Zmy5oBivxI8-fAhH9s1jKVjq?purpose=fullsize" alt="Portfolio 5">
+                <div class="portfolio-overlay">
+                    <h3>Website Landing Page</h3>
+                    <p>Tools: Figma | Client: Business</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.openai.com/static-rsc-4/1Pt4DisnKS1AQzdYWgzWA5IJ9sonxFeRZ6ufvEHv6NWTp-tq3oHBDkrhfz69TowEeDcr-y8FL18YlXA8osHQye43TSoEGb-jN025xEkOVEoLlZnJ_6ocpXHnBFNqfwK4w8TtcJBdO3At3k4Xpi6YWCBaGEeTKMR5r7gq7OqMbbhs7SIZxMO4MY1G_jHrMKoM?purpose=fullsize" alt="Portfolio 6">
+                <div class="portfolio-overlay">
+                    <h3>Brand Guidelines</h3>
+                    <p>Tools: Illustrator | Client: Corporate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Design <span>Packages</span></h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Basic Package</h3>
+                <div class="price">₹999</div>
+                <ul>
+                    <li>2 Social Media Posts</li>
+                    <li>Custom Design</li>
+                    <li>High Resolution</li>
+                    <li>1 Revision</li>
+                </ul>
+                <a href="#contact" class="btn">Select Plan</a>
+            </div>
+            <div class="price-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Standard Package</h3>
+                <div class="price">₹2,999</div>
+                <ul>
+                    <li>Logo + 5 Posts</li>
+                    <li>Source Files Included</li>
+                    <li>High Resolution</li>
+                    <li>3 Revisions</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Select Plan</a>
+            </div>
+            <div class="price-card">
+                <h3>Premium Package</h3>
+                <div class="price">₹7,999</div>
+                <ul>
+                    <li>Full Branding Kit</li>
+                    <li>10 Creatives</li>
+                    <li>Priority Support</li>
+                    <li>Unlimited Revisions</li>
+                </ul>
+                <a href="#contact" class="btn">Select Plan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Skills -->
+    <section id="skills">
+        <h2 class="section-title">Tools & <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Software & Tools</h3>
+                <div class="tools-list">
+                    <i class="fab fa-figma" title="Figma"></i>
+                    <i class="fab fa-adobe" title="Adobe Suite"></i>
+                    <i class="fas fa-pen-nib" title="Photoshop/Illustrator"></i>
+                    <i class="fas fa-magic" title="Canva"></i>
+                </div>
+                <p style="color: var(--text-muted); margin-top: 10px;">Proficient in Adobe Photoshop, Illustrator, Figma, and Canva.</p>
+            </div>
+            <div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Creative Skills</h3>
+                <div class="skill-tags">
+                    <div class="skill-tag">Typography</div>
+                    <div class="skill-tag">Color Theory</div>
+                    <div class="skill-tag">Branding & Identity</div>
+                    <div class="skill-tag">UI/UX Design</div>
+                    <div class="skill-tag">Social Media Strategy</div>
+                    <div class="skill-tag">Layout & Composition</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Let's <span>Work Together</span></h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Ready to start your next creative project? Contact me today and let's bring your vision to life.</p>
+                <div style="margin-top: 30px;">
+                    <p><i class="fas fa-user"></i> <strong>Designer:</strong> Isha</p>
+                    <p><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +91-9499433600</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> isha2161837@gmail.com</p>
+                </div>
+                <a href="https://wa.me/919499433600" class="btn btn-primary" style="background:#25D366; border-color:#25D366; margin-top: 20px;">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to Isha.');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin:0;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 DesignForEverything Studio | Designed by Isha.</p>
+    </footer>
+
+</body>
+</html>
